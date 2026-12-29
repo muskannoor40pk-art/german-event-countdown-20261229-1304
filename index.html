@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Launch | Das Event der Zukunft</title>
+    
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>NextGen Innovation Summit 2024</h1>
+    <p>Wir definieren die Zukunft der Technologie neu.</p>
+</header>
+
+<main class="container">
+    <section id="countdown" class="timer">
+        <div class="timer-box"><span class="timer-val" id="days">00</span><span class="timer-label">Tage</span></div>
+        <div class="timer-box"><span class="timer-val" id="hours">00</span><span class="timer-label">Stunden</span></div>
+        <div class="timer-box"><span class="timer-val" id="minutes">00</span><span class="timer-label">Minuten</span></div>
+        <div class="timer-box"><span class="timer-val" id="seconds">00</span><span class="timer-label">Sekunden</span></div>
+    </section>
+
+    <section class="agenda">
+        <h2>Event-Agenda</h2>
+        <div class="agenda-item">
+            <strong>09:00 Uhr</strong> – Begrüßung & Keynote durch unsere Geschäftsführung
+        </div>
+        <div class="agenda-item">
+            <strong>11:30 Uhr</strong> – Live-Demonstration: Das neue Ökosystem
+        </div>
+        <div class="agenda-item">
+            <strong>14:00 Uhr</strong> – Experten-Panel: Herausforderungen der KI
+        </div>
+    </section>
+
+    <section class="subscribe">
+        <h2>Bleiben Sie informiert</h2>
+        <p>Abonnieren Sie unseren Newsletter für exklusive Updates zum Start.</p>
+        <form id="subForm">
+            <input type="email" placeholder="ihre.email@beispiel.de" required>
+            <br>
+            <button type="submit">Jetzt anmelden</button>
+        </form>
+    </section>
+</main>
+
+<script>
+    const launchDate = new Date().getTime() + (10 * 24 * 60 * 60 * 1000);
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const diff = launchDate - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = d.toString().padStart(2, '0');
+        document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+        document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
+        document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    document.getElementById('subForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Vielen Dank! Wir haben Ihre Anmeldung erhalten.');
+    });
+</script>
+
+</body>
+</html>
